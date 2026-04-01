@@ -13,6 +13,7 @@ O objetivo primário deste servidor é fornecer "Ferramentas" (*Tools*) externas
 * **`tsyringe`** & **`reflect-metadata`**: Utilitário robusto da Microsoft para aplicar Injeção de Dependências (DI) via *Decorators* (`@injectable`, `@inject`), essencial para a escalabilidade da Clean Architecture.
 * **`dotenv`**: Para lidar com dados críticos baseados em arquivos `.env` locais em vez de strings hardcoded.
 * **`typescript` & node types**: Compilador super-estático para a melhor DX (Developer Experience) evitando erros na checagem dos objetos In/Out.
+* **`eslint` & `prettier`**: Usados em conjunto para garantir que o código submetido à branch `main` não possua má formatação visual, tipagens frouxas (`any`) ou código morto (Clean Code).
 
 ---
 
@@ -88,8 +89,14 @@ Abra o `.env` no seu editor e preencha a propriedade crítica do Teams:
 TEAMS_WEBHOOK_URL="https://seu-dominio.../webhookb2/..."
 ```
 
-### 4. Build & Execução (Modo Standalone)
-Para verificar a tipagem e gerar a build (os arquivos puros `.js` na pasta `/build` que conversam com o protocolo):
+### 4. Code Quality, Build & Execução
+Para garantir o padrão visual de espaçamento sem precisar formatar os arquivos na mão, bem como caçar potenciais erros obscuros antes mesmo de compliar:
+```bash
+npm run format  # Conserta quebra-linhas e aspas
+npm run lint    # Acusa variaveis não usadas
+```
+
+Para gerar a "build" final que a IA de fato lerá (os arquivos puros `.js` na pasta `/build`):
 ```bash
 npm run build
 ```
