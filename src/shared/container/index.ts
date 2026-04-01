@@ -4,5 +4,5 @@ import { TeamsNotificationProvider } from "../../modules/notification/providers/
 
 container.registerSingleton<INotificationProvider>(
   "NotificationProvider",
-  TeamsNotificationProvider
+  TeamsNotificationProvider,
 );

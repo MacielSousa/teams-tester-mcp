@@ -23,9 +23,9 @@ export class MCPServerManager {
         capabilities: {
           tools: {},
         },
-      }
+      },
     );
-    
+
     this.setupHandlers();
   }
 
@@ -72,13 +72,11 @@ export class MCPServerManager {
           const args = request.params.arguments as any;
           const useCase = container.resolve(GetEnvironmentConfigUseCase);
           const response = await useCase.execute(args.environment);
-          
+
           return {
             content: [{ type: "text", text: JSON.stringify(response, null, 2) }],
           };
-        } 
-        
-        else if (request.params.name === "notify_teams_error") {
+        } else if (request.params.name === "notify_teams_error") {
           const args = request.params.arguments as any;
           const useCase = container.resolve(NotifyTeamsErrorUseCase);
           await useCase.execute(args);

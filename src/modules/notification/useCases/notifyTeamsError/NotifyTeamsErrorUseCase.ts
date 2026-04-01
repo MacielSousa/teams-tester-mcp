@@ -7,10 +7,15 @@ import { AppError } from "../../../../shared/errors/AppError.js";
 export class NotifyTeamsErrorUseCase {
   constructor(
     @inject("NotificationProvider")
-    private notificationProvider: INotificationProvider
+    private notificationProvider: INotificationProvider,
   ) {}
 
-  async execute({ flowName, stepFailed, errorDescription, evidence }: INotifyErrorDTO): Promise<void> {
+  async execute({
+    flowName,
+    stepFailed,
+    errorDescription,
+    evidence,
+  }: INotifyErrorDTO): Promise<void> {
     if (!flowName || !stepFailed || !errorDescription) {
       throw new AppError("Missing required parameters for the error notification.");
     }
@@ -19,7 +24,7 @@ export class NotifyTeamsErrorUseCase {
       flowName,
       stepFailed,
       errorDescription,
-      evidence
+      evidence,
     });
   }
 }

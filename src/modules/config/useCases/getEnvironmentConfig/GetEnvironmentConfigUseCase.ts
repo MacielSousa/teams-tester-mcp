@@ -11,7 +11,7 @@ interface IResponse {
 export class GetEnvironmentConfigUseCase {
   async execute(environment: string): Promise<IResponse> {
     const env = environment?.toUpperCase() || "STAGING";
-    
+
     const url = process.env[`${env}_URL`];
     if (!url) {
       throw new AppError(`Environment ${env}_URL is not configured in .env.`, 500);

@@ -13,23 +13,25 @@ export class TeamsNotificationProvider implements INotificationProvider {
     const messageCard = {
       "@type": "MessageCard",
       "@context": "http://schema.org/extensions",
-      "themeColor": "D32F2F",
-      "summary": `Test Automation Failure: ${data.flowName}`,
-      "sections": [{
-          "activityTitle": `🚨 Test Failed: ${data.flowName}`,
-          "activitySubtitle": "Automated AI Testing Agent",
-          "facts": [
-              { "name": "Failed Step:", "value": data.stepFailed },
-              { "name": "Error:", "value": data.errorDescription }
+      themeColor: "D32F2F",
+      summary: `Test Automation Failure: ${data.flowName}`,
+      sections: [
+        {
+          activityTitle: `🚨 Test Failed: ${data.flowName}`,
+          activitySubtitle: "Automated AI Testing Agent",
+          facts: [
+            { name: "Failed Step:", value: data.stepFailed },
+            { name: "Error:", value: data.errorDescription },
           ],
-          "markdown": true
-      }]
+          markdown: true,
+        },
+      ],
     };
 
     if (data.evidence) {
       messageCard.sections[0].facts.push({
-        "name": "Evidence:",
-        "value": data.evidence
+        name: "Evidence:",
+        value: data.evidence,
       });
     }
 
@@ -42,7 +44,10 @@ export class TeamsNotificationProvider implements INotificationProvider {
 
       if (!response.ok) {
         const errText = await response.text();
-        throw new AppError(`Teams webhook failed with status ${response.status}: ${errText}`, response.status);
+        throw new AppError(
+          `Teams webhook failed with status ${response.status}: ${errText}`,
+          response.status,
+        );
       }
     } catch (error: any) {
       if (error instanceof AppError) throw error;
